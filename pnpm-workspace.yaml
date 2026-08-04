@@ -1,0 +1,95 @@
+packages:
+
+  ###########################################################################
+  # Applications
+  ###########################################################################
+
+  - apps/*
+
+  ###########################################################################
+  # Core Packages
+  ###########################################################################
+
+  - packages/*
+  - packages/core/*
+  - packages/runtime/*
+  - packages/sdk/*
+  - packages/plugin-sdk/*
+  - packages/plugin-runtime/*
+  - packages/workflow-engine/*
+  - packages/automation-engine/*
+  - packages/database/*
+  - packages/logger/*
+  - packages/config/*
+  - packages/auth/*
+  - packages/permissions/*
+  - packages/secrets/*
+  - packages/ui/*
+  - packages/themes/*
+  - packages/icons/*
+  - packages/testing/*
+  - packages/tooling/*
+  - packages/shared-types/*
+  - packages/network/*
+  - packages/storage/*
+  - packages/telemetry/*
+  - packages/cloud/*
+  - packages/ai/*
+  - packages/devtools/*
+
+  ###########################################################################
+  # Services
+  ###########################################################################
+
+  - services/*
+  - services/api/*
+  - services/auth/*
+  - services/billing/*
+  - services/cloud/*
+  - services/plugin-registry/*
+  - services/sync/*
+  - services/update/*
+  - services/webhook/*
+  - services/telemetry/*
+  - services/search/*
+  - services/licensing/*
+  - services/notifications/*
+
+  ###########################################################################
+  # Official Plugins
+  ###########################################################################
+
+  - plugins/*
+  - plugins/ai/*
+  - plugins/cloud/*
+  - plugins/communication/*
+  - plugins/database/*
+  - plugins/developer/*
+  - plugins/email/*
+  - plugins/git/*
+  - plugins/productivity/*
+  - plugins/social/*
+  - plugins/storage/*
+  - plugins/system/*
+  - plugins/testing/*
+  - plugins/web/*
+  - plugins/internal/*
+
+  ###########################################################################
+  # Examples
+  ###########################################################################
+
+  - examples/*
+
+  ###########################################################################
+  # Templates
+  ###########################################################################
+
+  - templates/*
+
+  ###########################################################################
+  # Tools
+  ###########################################################################
+
+  - tools/*
+  - scripts/*
