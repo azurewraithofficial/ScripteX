@@ -1,0 +1,168 @@
+###############################################################################
+# ScripteX Git Attributes
+#
+# Controls line endings, binary files, merge behavior, archive behavior,
+# GitHub Linguist settings, and generated files.
+###############################################################################
+
+###############################################################################
+# Default
+###############################################################################
+
+* text=auto eol=lf
+
+###############################################################################
+# Source Code
+###############################################################################
+
+*.ts          text
+*.tsx         text
+*.mts         text
+*.cts         text
+
+*.js          text
+*.jsx         text
+*.mjs         text
+*.cjs         text
+
+*.json        text
+*.jsonc       text
+
+*.yml         text
+*.yaml        text
+
+*.toml        text
+
+*.md          text
+
+*.html        text
+*.css         text
+*.scss        text
+*.sass        text
+
+*.xml         text
+*.svg         text
+
+*.sql         text
+
+*.sh          text eol=lf
+
+###############################################################################
+# Windows Files
+###############################################################################
+
+*.bat         text eol=crlf
+*.cmd         text eol=crlf
+*.ps1         text eol=crlf
+
+###############################################################################
+# Binary Assets
+###############################################################################
+
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.webp        binary
+*.ico         binary
+*.icns        binary
+*.bmp         binary
+
+*.pdf         binary
+
+*.zip         binary
+*.tar         binary
+*.gz          binary
+*.7z          binary
+*.rar         binary
+
+*.woff        binary
+*.woff2       binary
+*.ttf         binary
+*.otf         binary
+*.eot         binary
+
+*.mp3         binary
+*.wav         binary
+*.ogg         binary
+*.flac        binary
+
+*.mp4         binary
+*.mov         binary
+*.avi         binary
+*.mkv         binary
+
+###############################################################################
+# Certificates
+###############################################################################
+
+*.pem         text
+*.crt         text
+*.cer         text
+*.key         text
+
+###############################################################################
+# Lock Files
+###############################################################################
+
+package-lock.json linguist-generated=true
+pnpm-lock.yaml linguist-generated=true
+yarn.lock linguist-generated=true
+bun.lockb binary
+
+###############################################################################
+# Build Output
+###############################################################################
+
+dist/** linguist-generated=true
+build/** linguist-generated=true
+coverage/** linguist-generated=true
+out/** linguist-generated=true
+release/** linguist-generated=true
+
+###############################################################################
+# Generated Documentation
+###############################################################################
+
+docs/api/** linguist-generated=true
+docs/generated/** linguist-generated=true
+
+###############################################################################
+# GitHub
+###############################################################################
+
+.github/** linguist-documentation
+
+###############################################################################
+# Vendor
+###############################################################################
+
+vendor/** linguist-vendored
+third_party/** linguist-vendored
+external/** linguist-vendored
+
+###############################################################################
+# Package Manager
+###############################################################################
+
+node_modules/** export-ignore
+.pnpm-store/** export-ignore
+
+###############################################################################
+# Git Archives
+###############################################################################
+
+.github export-ignore
+.vscode export-ignore
+.idea export-ignore
+tests export-ignore
+
+###############################################################################
+# Merge Strategies
+###############################################################################
+
+CHANGELOG.md merge=union
+
+###############################################################################
+# End of File
+###############################################################################
