@@ -1,0 +1,46 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: 📚 Documentation
+    url: https://docs.scriptex.dev
+    about: Read the official ScripteX documentation.
+
+  - name: 💬 GitHub Discussions
+    url: https://github.com/scriptex/scriptex/discussions
+    about: Ask questions, share ideas, and discuss ScripteX with the community.
+
+  - name: 💡 Feature Ideas
+    url: https://github.com/scriptex/scriptex/discussions/categories/ideas
+    about: Share feature ideas before opening a formal feature request.
+
+  - name: 🛠 Developer Documentation
+    url: https://docs.scriptex.dev/developers
+    about: Learn how to build plugins, integrations, and applications.
+
+  - name: 🔌 Plugin Marketplace
+    url: https://marketplace.scriptex.dev
+    about: Browse official and community plugins.
+
+  - name: 🤖 AI Documentation
+    url: https://docs.scriptex.dev/ai
+    about: Learn about AI providers, prompts, workflows, and configuration.
+
+  - name: 🔐 Security Policy
+    url: https://github.com/scriptex/scriptex/blob/main/SECURITY.md
+    about: Read the security policy and responsible disclosure process.
+
+  - name: 🚨 Report a Security Vulnerability
+    url: mailto:security@scriptex.dev
+    about: Report sensitive vulnerabilities privately.
+
+  - name: 🏢 Enterprise Support
+    url: https://scriptex.dev/enterprise
+    about: Enterprise customers can access dedicated support.
+
+  - name: 📧 General Support
+    url: mailto:support@scriptex.dev
+    about: Contact the ScripteX support team.
+
+  - name: 🌐 Website
+    url: https://scriptex.dev
+    about: Visit the official ScripteX website.
