@@ -1,0 +1,113 @@
+name: Question
+description: Ask a question about using or developing ScripteX.
+title: "[Question]: "
+labels:
+  - question
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Question
+
+        Welcome! 👋
+
+        Before submitting a question, please check:
+
+        - Documentation
+        - README
+        - GitHub Discussions
+        - Existing Issues
+        - Frequently Asked Questions
+
+        You may find your answer immediately.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Installation
+        - Desktop
+        - CLI
+        - SDK
+        - Plugin SDK
+        - Plugins
+        - Marketplace
+        - Workflows
+        - Automation
+        - AI
+        - Cloud
+        - Authentication
+        - Enterprise
+        - Development
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: ScripteX Version
+      placeholder: 0.1.0
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: Explain what you're trying to accomplish.
+      placeholder: |
+        What are you trying to do?
+
+        What have you already tried?
+
+        What isn't working?
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What Have You Tried?
+      description: Include commands, configuration, or documentation you've already followed.
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Error Messages
+      render: shell
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+      description: Screenshots, links, or any other context.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched the documentation.
+          required: true
+
+        - label: I searched existing GitHub Issues and Discussions.
+          required: true
+
+        - label: This is not a bug report.
+          required: true
+
+        - label: This is not a feature request.
+          required: true
