@@ -1,0 +1,94 @@
+{
+  "name": "scriptex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ScripteX - Build Faster. Automate Smarter. Extend Everything.",
+  "license": "SEE LICENSE",
+  "homepage": "https://scriptex.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scriptex/scriptex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/scriptex/scriptex/issues"
+  },
+  "author": "ScripteX Team",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*",
+    "plugins/*",
+    "examples/*",
+    "templates/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "clean": "turbo run clean",
+    "rebuild": "pnpm clean && pnpm install && pnpm build",
+
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+
+    "typecheck": "turbo run typecheck",
+
+    "test": "turbo run test",
+    "test:unit": "turbo run test:unit",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "coverage": "turbo run coverage",
+
+    "docs": "turbo run docs",
+    "docs:build": "turbo run docs:build",
+    "docs:publish": "turbo run docs:publish",
+
+    "verify": "turbo run verify",
+
+    "licenses": "turbo run licenses",
+
+    "sbom": "turbo run sbom",
+
+    "secrets:scan": "turbo run secrets:scan",
+
+    "release": "changeset version && changeset publish",
+
+    "release:notes": "turbo run release:notes",
+
+    "publish:packages": "turbo run publish",
+
+    "build:desktop": "turbo run build --filter=@scriptex/desktop",
+    "build:cli": "turbo run build --filter=@scriptex/cli",
+    "build:admin": "turbo run build --filter=@scriptex/admin",
+    "build:web": "turbo run build --filter=@scriptex/web",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "build:plugins": "turbo run build --filter=./plugins/*",
+
+    "package:desktop": "turbo run package --filter=@scriptex/desktop",
+    "package:cli": "turbo run package --filter=@scriptex/cli",
+
+    "marketplace:publish": "turbo run marketplace:publish",
+
+    "docker:publish": "turbo run docker:publish",
+
+    "nightly:package": "turbo run nightly",
+
+    "verify:published": "turbo run verify:published"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.6",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.6.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.9.0"
+  }
+}
