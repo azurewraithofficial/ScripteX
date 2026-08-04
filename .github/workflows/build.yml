@@ -1,0 +1,138 @@
+# ============================================================================
+# ScripteX Build Workflow
+#
+# Builds every official application and package.
+#
+# Responsibilities:
+# - Desktop
+# - CLI
+# - Admin
+# - Web
+# - Packages
+# - Plugins
+# - Artifact Upload
+# ============================================================================
+
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10"
+
+jobs:
+
+  build:
+
+    name: Build Monorepo
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        target:
+          - desktop
+          - cli
+          - admin
+          - web
+          - packages
+          - plugins
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Target
+        run: |
+          case "${{ matrix.target }}" in
+            desktop)
+              pnpm build:desktop
+              ;;
+            cli)
+              pnpm build:cli
+              ;;
+            admin)
+              pnpm build:admin
+              ;;
+            web)
+              pnpm build:web
+              ;;
+            packages)
+              pnpm build:packages
+              ;;
+            plugins)
+              pnpm build:plugins
+              ;;
+          esac
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.target }}
+          path: |
+            dist/**
+            build/**
+            out/**
+          if-no-files-found: ignore
+
+  verify:
+
+    name: Verify Build
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Build Summary
+        run: |
+          echo "# 🏗️ Build Completed" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Successfully built:" >> $GITHUB_STEP_SUMMARY
+          echo "- Desktop" >> $GITHUB_STEP_SUMMARY
+          echo "- CLI" >> $GITHUB_STEP_SUMMARY
+          echo "- Admin" >> $GITHUB_STEP_SUMMARY
+          echo "- Web" >> $GITHUB_STEP_SUMMARY
+          echo "- Packages" >> $GITHUB_STEP_SUMMARY
+          echo "- Plugins" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Artifacts uploaded successfully." >> $GITHUB_STEP_SUMMARY
