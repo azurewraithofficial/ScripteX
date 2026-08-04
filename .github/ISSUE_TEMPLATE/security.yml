@@ -1,0 +1,100 @@
+name: Security Report
+description: Report a potential security vulnerability privately.
+title: "[Security]: "
+labels:
+  - security
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # ⚠️ Security Report
+
+        **Please DO NOT disclose security vulnerabilities publicly.**
+
+        If the issue is sensitive or exploitable, **do not submit it through
+        GitHub Issues.**
+
+        Instead, email:
+
+        security@scriptex.dev
+
+        This form should only be used for non-sensitive security discussions
+        or to request clarification about the security policy.
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Informational
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - Desktop
+        - CLI
+        - Core
+        - SDK
+        - Plugin SDK
+        - Plugin Runtime
+        - Marketplace
+        - Authentication
+        - Cloud
+        - API
+        - Website
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Briefly describe the issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential Impact
+      description: Explain what could happen if this issue is exploited.
+    validations:
+      required: true
+
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Suggested Mitigation
+      description: If you have ideas for fixing the issue, describe them here.
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: CVEs, advisories, screenshots, links, or additional information.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand that sensitive vulnerabilities should be reported privately via security@scriptex.dev.
+          required: true
+
+        - label: This report does not contain exploit code or information that could endanger users.
+          required: true
+
+        - label: I have read SECURITY.md.
+          required: true
