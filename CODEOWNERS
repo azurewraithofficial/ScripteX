@@ -1,0 +1,150 @@
+# ============================================================================
+# ScripteX CODEOWNERS
+#
+# This file defines the default code ownership for the ScripteX repository.
+# Every pull request automatically requests reviews from the listed owners.
+#
+# Documentation:
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# ============================================================================
+
+##############################################################################
+# Default Owners
+##############################################################################
+
+*                                   @scriptex/core
+
+##############################################################################
+# Applications
+##############################################################################
+
+/apps/desktop/                      @scriptex/desktop
+/apps/cli/                          @scriptex/cli
+/apps/admin/                        @scriptex/admin
+/apps/web/                          @scriptex/web
+/apps/docs/                         @scriptex/docs
+/apps/playground/                   @scriptex/core
+
+##############################################################################
+# Core Packages
+##############################################################################
+
+/packages/core/                     @scriptex/core
+/packages/runtime/                  @scriptex/runtime
+/packages/sdk/                      @scriptex/sdk
+/packages/plugin-sdk/               @scriptex/plugins
+/packages/plugin-runtime/           @scriptex/plugins
+/packages/plugin-registry/          @scriptex/plugins
+/packages/workflow-engine/          @scriptex/workflows
+/packages/automation-engine/        @scriptex/workflows
+/packages/logger/                   @scriptex/core
+/packages/config/                   @scriptex/core
+/packages/auth/                     @scriptex/security
+/packages/permissions/              @scriptex/security
+/packages/secrets/                  @scriptex/security
+/packages/database/                 @scriptex/platform
+/packages/cache/                    @scriptex/platform
+/packages/queue/                    @scriptex/platform
+/packages/ui/                       @scriptex/ui
+/packages/themes/                   @scriptex/ui
+/packages/icons/                    @scriptex/design
+/packages/shared-types/             @scriptex/core
+/packages/testing/                  @scriptex/testing
+/packages/tooling/                  @scriptex/devtools
+
+##############################################################################
+# Plugins
+##############################################################################
+
+/plugins/                           @scriptex/plugins
+/plugins/ai/                        @scriptex/ai
+/plugins/communication/             @scriptex/plugins
+/plugins/email/                     @scriptex/plugins
+/plugins/developer/                 @scriptex/plugins
+/plugins/productivity/              @scriptex/plugins
+/plugins/cloud/                     @scriptex/plugins
+/plugins/storage/                   @scriptex/plugins
+/plugins/social/                    @scriptex/plugins
+/plugins/internal/                  @scriptex/internal
+
+##############################################################################
+# Services
+##############################################################################
+
+/services/api/                      @scriptex/platform
+/services/auth/                     @scriptex/security
+/services/billing/                  @scriptex/platform
+/services/plugin-registry/          @scriptex/plugins
+/services/sync/                     @scriptex/platform
+/services/telemetry/                @scriptex/platform
+/services/update/                   @scriptex/platform
+/services/webhook-gateway/          @scriptex/platform
+
+##############################################################################
+# Infrastructure
+##############################################################################
+
+/infrastructure/                    @scriptex/platform
+
+##############################################################################
+# Documentation
+##############################################################################
+
+/docs/                              @scriptex/docs
+
+##############################################################################
+# Examples
+##############################################################################
+
+/examples/                          @scriptex/examples
+
+##############################################################################
+# Templates
+##############################################################################
+
+/templates/                         @scriptex/templates
+
+##############################################################################
+# Tests
+##############################################################################
+
+/tests/                             @scriptex/testing
+
+##############################################################################
+# Scripts
+##############################################################################
+
+/scripts/                           @scriptex/devtools
+
+##############################################################################
+# GitHub
+##############################################################################
+
+/.github/                           @scriptex/maintainers
+
+##############################################################################
+# Security
+##############################################################################
+
+SECURITY.md                         @scriptex/security
+
+##############################################################################
+# Licensing
+##############################################################################
+
+LICENSE                             @scriptex/legal
+TRADEMARKS.md                       @scriptex/legal
+THIRD_PARTY_NOTICES.md              @scriptex/legal
+licenses/                           @scriptex/legal
+
+##############################################################################
+# Documentation
+##############################################################################
+
+README.md                           @scriptex/docs
+CONTRIBUTING.md                     @scriptex/docs
+CHANGELOG.md                        @scriptex/docs
+
+##############################################################################
+# End of File
+##############################################################################
