@@ -1,5 +1,5 @@
-import { MainLayout } from '@layouts/MainLayout';
+import { AppRouter } from '@router';
 
 export default function App(): React.JSX.Element {
-  return <MainLayout />;
+  return <AppRouter />;
 }
