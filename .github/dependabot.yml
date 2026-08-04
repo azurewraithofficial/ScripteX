@@ -1,0 +1,195 @@
+# ============================================================================
+# ScripteX Dependabot Configuration
+#
+# Automatically keeps dependencies up to date across the entire monorepo.
+#
+# Documentation:
+# https://docs.github.com/code-security/dependabot
+# ============================================================================
+
+version: 2
+
+updates:
+
+  # ==========================================================================
+  # GitHub Actions
+  # ==========================================================================
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "UTC"
+
+    open-pull-requests-limit: 10
+
+    labels:
+      - dependencies
+      - github-actions
+
+    reviewers:
+      - scriptex/core
+
+    assignees:
+      - scriptex/core
+
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # ==========================================================================
+  # Root npm Workspace
+  # ==========================================================================
+
+  - package-ecosystem: "npm"
+    directory: "/"
+
+    schedule:
+      interval: "daily"
+      time: "05:30"
+      timezone: "UTC"
+
+    open-pull-requests-limit: 20
+
+    labels:
+      - dependencies
+
+    reviewers:
+      - scriptex/core
+
+    assignees:
+      - scriptex/core
+
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+    groups:
+
+      development:
+        patterns:
+          - "@types/*"
+          - "eslint*"
+          - "prettier*"
+          - "typescript"
+          - "vitest"
+          - "jest"
+          - "tsx"
+          - "turbo"
+
+      production:
+        patterns:
+          - "*"
+
+  # ==========================================================================
+  # Applications
+  # ==========================================================================
+
+  - package-ecosystem: "npm"
+    directory: "/apps/desktop"
+
+    schedule:
+      interval: "weekly"
+
+    labels:
+      - dependencies
+      - desktop
+
+  - package-ecosystem: "npm"
+    directory: "/apps/cli"
+
+    schedule:
+      interval: "weekly"
+
+    labels:
+      - dependencies
+      - cli
+
+  - package-ecosystem: "npm"
+    directory: "/apps/admin"
+
+    schedule:
+      interval: "weekly"
+
+    labels:
+      - dependencies
+      - admin
+
+  - package-ecosystem: "npm"
+    directory: "/apps/web"
+
+    schedule:
+      interval: "weekly"
+
+    labels:
+      - dependencies
+      - web
+
+  # ==========================================================================
+  # Packages
+  # ==========================================================================
+
+  - package-ecosystem: "npm"
+    directory: "/packages"
+
+    schedule:
+      interval: "weekly"
+
+    labels:
+      - dependencies
+      - packages
+
+  # ==========================================================================
+  # Docker
+  # ==========================================================================
+
+  - package-ecosystem: "docker"
+    directory: "/"
+
+    schedule:
+      interval: "weekly"
+
+    labels:
+      - docker
+      - dependencies
+
+  # ==========================================================================
+  # Dev Containers
+  # ==========================================================================
+
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+
+    schedule:
+      interval: "monthly"
+
+    labels:
+      - devcontainer
+
+  # ==========================================================================
+  # Security Updates
+  # ==========================================================================
+
+  - package-ecosystem: "npm"
+    directory: "/"
+
+    schedule:
+      interval: "daily"
+
+    target-branch: "main"
+
+    labels:
+      - security
+      - dependencies
+
+    reviewers:
+      - scriptex/security
+
+    commit-message:
+      prefix: "security"
+
+# ============================================================================
+# End of File
+# ============================================================================
