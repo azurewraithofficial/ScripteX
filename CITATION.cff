@@ -1,0 +1,83 @@
+cff-version: 1.2.0
+
+message: >
+  If you use ScripteX in academic research, publications, or other scholarly
+  work, please cite the project using the metadata below.
+
+title: "ScripteX"
+
+abstract: >
+  ScripteX is a developer-first desktop application and command-line platform
+  for software development, workflow automation, AI-assisted programming,
+  cloud integrations, and an extensible plugin ecosystem.
+
+type: software
+
+authors:
+  - family-names: "ScripteX Team"
+    given-names: "Project"
+
+repository-code: "https://github.com/scriptex/scriptex"
+
+url: "https://scriptex.dev"
+
+repository-artifact: "https://github.com/scriptex/scriptex/releases"
+
+keywords:
+  - developer-tools
+  - cli
+  - desktop
+  - automation
+  - workflow
+  - plugins
+  - sdk
+  - ai
+  - typescript
+  - tauri
+
+license: "SEE LICENSE"
+
+version: "0.1.0"
+
+date-released: "2026-08-04"
+
+preferred-citation:
+  type: software
+
+  title: "ScripteX"
+
+  authors:
+    - family-names: "ScripteX Team"
+      given-names: "Project"
+
+  version: "0.1.0"
+
+  url: "https://scriptex.dev"
+
+  repository-code: "https://github.com/scriptex/scriptex"
+
+  year: 2026
+
+contact:
+  - name: "Developer Relations"
+    email: "developers@scriptex.dev"
+
+references:
+  - scope: "Documentation"
+    value: "https://docs.scriptex.dev"
+
+  - scope: "Website"
+    value: "https://scriptex.dev"
+
+  - scope: "Repository"
+    value: "https://github.com/scriptex/scriptex"
+
+preferred-license: "SEE LICENSE"
+
+commit: "HEAD"
+
+language: "en"
+
+project-status: "active"
+
+copyright: "Copyright (c) 2026-present ScripteX"
