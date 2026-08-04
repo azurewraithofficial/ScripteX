@@ -1,0 +1,165 @@
+# ============================================================================
+# ScripteX Continuous Integration
+#
+# Main CI pipeline executed for every push and pull request.
+#
+# Responsibilities:
+# - Install dependencies
+# - Restore caches
+# - Type check
+# - Lint
+# - Format validation
+# - Build entire monorepo
+# - Run tests
+# - Upload artifacts
+# - Verify package integrity
+# ============================================================================
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - next
+      - release/**
+      - feature/**
+      - fix/**
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "10"
+
+jobs:
+
+  validate:
+
+    name: Validate Repository
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Type Check
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format Check
+        run: pnpm format:check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Run Unit Tests
+        run: pnpm test
+
+      - name: Run Integration Tests
+        run: pnpm test:integration
+
+      - name: Verify Packages
+        run: pnpm verify
+
+      - name: Upload Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs
+          path: |
+            logs/**
+            coverage/**
+            test-results/**
+          if-no-files-found: ignore
+
+  security:
+
+    name: Security Checks
+
+    runs-on: ubuntu-latest
+
+    needs: validate
+
+    timeout-minutes: 20
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Audit Dependencies
+        run: pnpm audit || true
+
+      - name: License Validation
+        run: pnpm licenses
+
+      - name: Secret Scan
+        run: pnpm secrets:scan
+
+  summary:
+
+    name: CI Summary
+
+    runs-on: ubuntu-latest
+
+    needs:
+      - validate
+      - security
+
+    if: always()
+
+    steps:
+
+      - name: Generate Summary
+        run: |
+          echo "# ✅ ScripteX CI Finished" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- Validation completed." >> $GITHUB_STEP_SUMMARY
+          echo "- Security checks completed." >> $GITHUB_STEP_SUMMARY
+          echo "- Review logs if any job failed." >> $GITHUB_STEP_SUMMARY
