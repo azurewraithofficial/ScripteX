@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+
+  "extends": "./tsconfig.base.json",
+
+  "compilerOptions": {
+    "noEmit": true
+  },
+
+  "files": [],
+
+  "references": [
+    {
+      "path": "./apps/desktop"
+    },
+    {
+      "path": "./apps/cli"
+    },
+    {
+      "path": "./apps/admin"
+    },
+    {
+      "path": "./apps/web"
+    },
+
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/runtime"
+    },
+    {
+      "path": "./packages/sdk"
+    },
+    {
+      "path": "./packages/plugin-sdk"
+    },
+    {
+      "path": "./packages/plugin-runtime"
+    },
+    {
+      "path": "./packages/logger"
+    },
+    {
+      "path": "./packages/config"
+    },
+    {
+      "path": "./packages/auth"
+    },
+    {
+      "path": "./packages/permissions"
+    },
+    {
+      "path": "./packages/secrets"
+    },
+    {
+      "path": "./packages/network"
+    },
+    {
+      "path": "./packages/storage"
+    },
+    {
+      "path": "./packages/database"
+    },
+    {
+      "path": "./packages/cloud"
+    },
+    {
+      "path": "./packages/workflow-engine"
+    },
+    {
+      "path": "./packages/automation-engine"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/themes"
+    },
+    {
+      "path": "./packages/icons"
+    },
+    {
+      "path": "./packages/shared-types"
+    },
+    {
+      "path": "./packages/testing"
+    },
+    {
+      "path": "./packages/tooling"
+    },
+    {
+      "path": "./packages/telemetry"
+    },
+    {
+      "path": "./packages/devtools"
+    },
+    {
+      "path": "./packages/ai"
+    }
+  ],
+
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    ".turbo",
+    ".next",
+    "release",
+    "out"
+  ]
+}
