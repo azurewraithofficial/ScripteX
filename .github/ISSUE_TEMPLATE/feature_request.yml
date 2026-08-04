@@ -1,0 +1,120 @@
+name: Feature Request
+description: Suggest a new feature or improvement for ScripteX.
+title: "[Feature]: "
+labels:
+  - enhancement
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Feature Request
+
+        Thank you for helping improve ScripteX!
+
+        Please describe your idea in as much detail as possible.
+
+  - type: input
+    id: title
+    attributes:
+      label: Feature Title
+      placeholder: Plugin dependency management
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Desktop
+        - CLI
+        - Core
+        - Runtime
+        - SDK
+        - Plugin SDK
+        - Plugin Runtime
+        - Marketplace
+        - Cloud
+        - Admin
+        - AI
+        - Workflow Engine
+        - Automation Engine
+        - Documentation
+        - Website
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Explain the pain point.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe your ideal solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Describe any alternatives you've thought about.
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: Include screenshots, mockups, code snippets, or links if available.
+
+  - type: textarea
+    id: benefits
+    attributes:
+      label: Benefits
+      description: Explain how this feature improves ScripteX.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Suggested Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+
+  - type: dropdown
+    id: breaking
+    attributes:
+      label: Does this require breaking changes?
+      options:
+        - "No"
+        - "Possibly"
+        - "Yes"
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing feature requests.
+          required: true
+
+        - label: This request is not a duplicate.
+          required: true
+
+        - label: I understand this feature may not be accepted.
+          required: true
+
+        - label: I am willing to help implement this feature.
+          required: false
