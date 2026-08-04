@@ -1,0 +1,169 @@
+# ============================================================================
+# ScripteX Pull Request Labeler
+#
+# Automatically applies labels based on changed files.
+#
+# Documentation:
+# https://github.com/actions/labeler
+# ============================================================================
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "**/*.md"
+
+desktop:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/desktop/**"
+
+cli:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/cli/**"
+
+admin:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/admin/**"
+
+web:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/web/**"
+
+core:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/core/**"
+
+runtime:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/runtime/**"
+
+sdk:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/sdk/**"
+          - "packages/plugin-sdk/**"
+
+plugins:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "plugins/**"
+
+marketplace:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "services/plugin-registry/**"
+
+cloud:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "services/**"
+
+security:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "SECURITY.md"
+          - ".github/workflows/security.yml"
+          - "packages/auth/**"
+          - "packages/permissions/**"
+          - "packages/secrets/**"
+
+github:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+          - "**/*.test.ts"
+          - "**/*.spec.ts"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "package.json"
+          - "pnpm-lock.yaml"
+          - "**/package.json"
+
+docker:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "Dockerfile"
+          - "**/Dockerfile"
+          - "docker/**"
+
+configuration:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.json"
+          - "*.yaml"
+          - "*.yml"
+          - "*.toml"
+
+release:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "CHANGELOG.md"
+          - ".changeset/**"
+          - ".github/workflows/release.yml"
+
+licenses:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "LICENSE"
+          - "licenses/**"
+          - "NOTICE"
+
+branding:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "assets/branding/**"
+          - "BRAND.md"
+          - "TRADEMARKS.md"
+
+examples:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "examples/**"
+
+templates:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "templates/**"
+
+performance:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/runtime/**"
+          - "packages/core/**"
+
+automation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/workflow-engine/**"
+          - "packages/automation-engine/**"
+
+ai:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "packages/ai/**"
+          - "plugins/ai/**"
+          - "AI_USAGE_POLICY.md"
+
+website:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "apps/web/**"
+          - "website/**"
