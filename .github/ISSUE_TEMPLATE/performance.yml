@@ -1,0 +1,162 @@
+name: Performance Report
+description: Report performance issues, slowdowns, high resource usage, or scalability concerns.
+title: "[Performance]: "
+labels:
+  - performance
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Performance Report
+
+        Thank you for helping improve ScripteX.
+
+        Performance is a core design goal of the project.
+
+        Please provide as much detail as possible.
+
+  - type: input
+    id: version
+    attributes:
+      label: ScripteX Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Desktop
+        - CLI
+        - Core
+        - Runtime
+        - SDK
+        - Plugin SDK
+        - Plugin Runtime
+        - Marketplace
+        - Cloud
+        - AI
+        - Workflow Engine
+        - Automation Engine
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      placeholder: AMD Ryzen 9 9950X
+
+  - type: input
+    id: memory
+    attributes:
+      label: RAM
+      placeholder: 32 GB
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      placeholder: NVIDIA RTX 5090
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Performance Issue
+      description: Describe the slowdown or performance problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Performance
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Performance
+    validations:
+      required: true
+
+  - type: input
+    id: startup
+    attributes:
+      label: Startup Time
+      placeholder: 1.3 seconds
+
+  - type: input
+    id: memory-usage
+    attributes:
+      label: Peak Memory Usage
+      placeholder: 420 MB
+
+  - type: input
+    id: cpu-usage
+    attributes:
+      label: Peak CPU Usage
+      placeholder: 42%
+
+  - type: input
+    id: repository-size
+    attributes:
+      label: Repository Size
+      placeholder: 2.4 GB / 180,000 files
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Profiling Output
+      render: shell
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing performance reports.
+          required: true
+
+        - label: I reproduced the issue more than once.
+          required: true
+
+        - label: I am using a supported version of ScripteX.
+          required: true
+
+        - label: I included enough information for the team to investigate.
+          required: true
