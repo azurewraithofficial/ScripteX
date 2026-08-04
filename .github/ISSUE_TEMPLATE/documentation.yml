@@ -1,0 +1,98 @@
+name: Documentation Improvement
+description: Report documentation issues or suggest improvements.
+title: "[Docs]: "
+labels:
+  - documentation
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Documentation Improvement
+
+        Thank you for helping improve the ScripteX documentation!
+
+        Accurate documentation is just as important as great code.
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: Documentation Area
+      options:
+        - README
+        - Getting Started
+        - Installation
+        - CLI
+        - Desktop
+        - SDK
+        - Plugin SDK
+        - Plugin Development
+        - Marketplace
+        - API
+        - Architecture
+        - Security
+        - Examples
+        - Tutorials
+        - Release Notes
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: page
+    attributes:
+      label: Page or File
+      placeholder: docs/sdk/getting-started.md
+
+  - type: dropdown
+    id: issue
+    attributes:
+      label: Issue Type
+      options:
+        - Incorrect Information
+        - Missing Information
+        - Outdated Information
+        - Typo / Grammar
+        - Formatting
+        - Broken Link
+        - Missing Example
+        - New Documentation
+        - Translation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the issue in detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested Improvement
+      description: How should the documentation be improved?
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Include links, screenshots, or other references if available.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing documentation issues.
+          required: true
+
+        - label: This documentation issue has not already been reported.
+          required: true
+
+        - label: I am willing to submit a pull request for this improvement.
+          required: false
