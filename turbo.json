@@ -1,0 +1,204 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+
+  "globalDependencies": [
+    ".env",
+    ".env.*",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "tsconfig.base.json"
+  ],
+
+  "globalEnv": [
+    "NODE_ENV",
+    "CI",
+    "TURBO_TEAM",
+    "TURBO_TOKEN"
+  ],
+
+  "tasks": {
+
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        "dist/**",
+        "build/**",
+        "out/**",
+        ".next/**",
+        ".svelte-kit/**",
+        "coverage/**"
+      ]
+    },
+
+    "clean": {
+      "cache": false
+    },
+
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ],
+      "outputs": []
+    },
+
+    "lint:fix": {
+      "cache": false
+    },
+
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ],
+      "outputs": []
+    },
+
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "coverage/**",
+        "test-results/**"
+      ]
+    },
+
+    "test:unit": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+
+    "test:integration": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+
+    "test:e2e": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false
+    },
+
+    "coverage": {
+      "dependsOn": [
+        "test"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+
+    "verify": {
+      "dependsOn": [
+        "lint",
+        "typecheck",
+        "test"
+      ]
+    },
+
+    "docs": {
+      "outputs": [
+        "docs/build/**"
+      ]
+    },
+
+    "docs:build": {
+      "dependsOn": [
+        "^docs:build"
+      ],
+      "outputs": [
+        "docs/build/**"
+      ]
+    },
+
+    "docs:publish": {
+      "dependsOn": [
+        "docs:build"
+      ],
+      "cache": false
+    },
+
+    "licenses": {
+      "outputs": [
+        "reports/licenses/**"
+      ]
+    },
+
+    "sbom": {
+      "outputs": [
+        "reports/sbom/**"
+      ]
+    },
+
+    "secrets:scan": {
+      "cache": false
+    },
+
+    "release:notes": {
+      "cache": false
+    },
+
+    "publish": {
+      "dependsOn": [
+        "build",
+        "test"
+      ],
+      "cache": false
+    },
+
+    "package": {
+      "dependsOn": [
+        "build"
+      ],
+      "outputs": [
+        "release/**"
+      ]
+    },
+
+    "marketplace:publish": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": false
+    },
+
+    "docker:publish": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": false
+    },
+
+    "nightly": {
+      "dependsOn": [
+        "build",
+        "test"
+      ],
+      "cache": false
+    },
+
+    "verify:published": {
+      "cache": false
+    }
+  }
+}
