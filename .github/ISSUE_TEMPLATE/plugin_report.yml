@@ -1,0 +1,137 @@
+name: Plugin Report
+description: Report a bug, compatibility issue, or security concern with a ScripteX plugin.
+title: "[Plugin]: "
+labels:
+  - plugin
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        # Plugin Report
+
+        Thank you for helping improve the ScripteX plugin ecosystem.
+
+        Please provide as much information as possible.
+
+  - type: input
+    id: plugin-name
+    attributes:
+      label: Plugin Name
+      placeholder: GitHub Plugin
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-id
+    attributes:
+      label: Plugin ID
+      placeholder: com.scriptex.github
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin Version
+      placeholder: 1.2.0
+
+  - type: input
+    id: scriptex-version
+    attributes:
+      label: ScripteX Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Report Type
+      options:
+        - Bug
+        - Compatibility
+        - Installation
+        - Crash
+        - Performance
+        - Security
+        - Marketplace Listing
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the issue in detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: shell
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, architecture, and any other relevant details.
+
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: Plugin Permissions
+      description: Which permissions does this plugin request?
+      options:
+        - label: Network Access
+        - label: File System
+        - label: Secrets API
+        - label: Workflows
+        - label: Notifications
+        - label: Clipboard
+        - label: Other
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing plugin reports.
+          required: true
+
+        - label: I am using the latest version of the plugin.
+          required: true
+
+        - label: I am using a supported version of ScripteX.
+          required: true
+
+        - label: This report does not contain confidential information.
+          required: true
