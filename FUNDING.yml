@@ -1,0 +1,36 @@
+# ============================================================================
+# ScripteX Funding Configuration
+#
+# GitHub Sponsors configuration.
+#
+# Documentation:
+# https://docs.github.com/en/sponsors
+# ============================================================================
+
+github:
+  - scriptex
+
+patreon: scriptex
+
+open_collective: scriptex
+
+ko_fi: scriptex
+
+buy_me_a_coffee: scriptex
+
+tidelift: null
+
+community_bridge: null
+
+liberapay: scriptex
+
+issuehunt: scriptex
+
+otechie: null
+
+custom:
+  - https://scriptex.dev/sponsor
+  - https://scriptex.dev/donate
+  - https://scriptex.dev/funding
+  - https://scriptex.dev/enterprise
+  - https://scriptex.dev/partners
