@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+
+  "compilerOptions": {
+    /* =========================================================================
+       Language
+       ========================================================================= */
+
+    "target": "ES2024",
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
+    /* =========================================================================
+       Output
+       ========================================================================= */
+
+    "noEmit": true,
+
+    /* =========================================================================
+       Strictness
+       ========================================================================= */
+
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "strictBuiltinIteratorReturn": true,
+    "alwaysStrict": true,
+
+    /* =========================================================================
+       Type Safety
+       ========================================================================= */
+
+    "noUncheckedIndexedAccess": true,
+    "noUncheckedSideEffectImports": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    /* =========================================================================
+       Imports
+       ========================================================================= */
+
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "checkJs": false,
+    "verbatimModuleSyntax": true,
+
+    /* =========================================================================
+       JSX
+       ========================================================================= */
+
+    "jsx": "react-jsx",
+
+    /* =========================================================================
+       Declarations
+       ========================================================================= */
+
+    "declaration": true,
+    "declarationMap": true,
+
+    /* =========================================================================
+       Source Maps
+       ========================================================================= */
+
+    "sourceMap": true,
+
+    /* =========================================================================
+       Performance
+       ========================================================================= */
+
+    "incremental": true,
+    "composite": true,
+    "tsBuildInfoFile": ".tsbuildinfo",
+
+    /* =========================================================================
+       Interop
+       ========================================================================= */
+
+    "isolatedModules": true,
+
+    /* =========================================================================
+       Module Detection
+       ========================================================================= */
+
+    "moduleDetection": "force",
+
+    /* =========================================================================
+       Paths
+       ========================================================================= */
+
+    "baseUrl": ".",
+
+    "paths": {
+      "@scriptex/core": [
+        "packages/core/src"
+      ],
+      "@scriptex/sdk": [
+        "packages/sdk/src"
+      ],
+      "@scriptex/runtime": [
+        "packages/runtime/src"
+      ],
+      "@scriptex/plugin-sdk": [
+        "packages/plugin-sdk/src"
+      ],
+      "@scriptex/plugin-runtime": [
+        "packages/plugin-runtime/src"
+      ],
+      "@scriptex/logger": [
+        "packages/logger/src"
+      ],
+      "@scriptex/config": [
+        "packages/config/src"
+      ],
+      "@scriptex/ui": [
+        "packages/ui/src"
+      ],
+      "@scriptex/shared": [
+        "packages/shared-types/src"
+      ],
+      "@scriptex/*": [
+        "packages/*/src"
+      ]
+    },
+
+    /* =========================================================================
+       Misc
+       ========================================================================= */
+
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "useDefineForClassFields": true,
+
+    "types": [
+      "node"
+    ]
+  },
+
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    "release",
+    ".turbo",
+    ".next",
+    "out"
+  ]
+}
